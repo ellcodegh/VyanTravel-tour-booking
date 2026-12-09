@@ -1,1 +1,14 @@
-﻿
+﻿# API Keys & Environment
+api_keys/api_keys.php
+.env
+.env.*
+
+# Editor & OS
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
+
+# Generated Uploads & Tickets
+storage/pdf_tickets/*.pdf

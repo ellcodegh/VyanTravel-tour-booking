@@ -1,7 +1,13 @@
 <?php
 
 require_once ROOT_PATH . '/config/Database.php';
-require_once ROOT_PATH . '/api_keys/api_keys.php';
+$apiKeysPath = ROOT_PATH . '/api_keys/api_keys.php';
+$apiKeysExamplePath = ROOT_PATH . '/api_keys/api_keys.example.php';
+if (file_exists($apiKeysPath)) {
+    require_once $apiKeysPath;
+} elseif (file_exists($apiKeysExamplePath)) {
+    require_once $apiKeysExamplePath;
+}
 
 class HotelModel {
     private PDO $db;

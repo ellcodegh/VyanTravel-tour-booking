@@ -15,7 +15,13 @@ defined('PUBLIC_PATH') || define('PUBLIC_PATH', ROOT_PATH . '/public');
 defined('UPLOAD_PATH') || define('UPLOAD_PATH', PUBLIC_PATH . '/uploads/paket');
 defined('TICKET_PATH') || define('TICKET_PATH', ROOT_PATH . '/storage/pdf_tickets');
 
-require_once ROOT_PATH . '/api_keys/api_keys.php';
+$apiKeysPath = ROOT_PATH . '/api_keys/api_keys.php';
+$apiKeysExamplePath = ROOT_PATH . '/api_keys/api_keys.example.php';
+if (file_exists($apiKeysPath)) {
+    require_once $apiKeysPath;
+} elseif (file_exists($apiKeysExamplePath)) {
+    require_once $apiKeysExamplePath;
+}
 
 defined('MAX_FILE_SIZE')   || define('MAX_FILE_SIZE',   2 * 1024 * 1024);
 defined('ALLOWED_IMG_EXT') || define('ALLOWED_IMG_EXT', ['jpg', 'jpeg', 'png', 'webp']);
